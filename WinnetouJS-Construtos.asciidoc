@@ -24,6 +24,13 @@
 ----
 
 == Exemplo de uso do winnetou.js
+
+----
+var W = new Winnetou("production | debug");
+debug mostra os logs
+----
+
+
 [source,javascript]
 ----
 var W = new Winnetou("production");
