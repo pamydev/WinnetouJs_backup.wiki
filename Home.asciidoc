@@ -84,3 +84,18 @@
 
 }
 ----
+=== Opções válidas para o arquivo de configuração
+[source,javascript]
+----
+> winnetou faz rebuild em tudo a cada save
+> sass recompila o arquivo sass para o output definido no output do css
+ "livereload":"winnetou | sass"
+
+> Caso se queira uma versão específica pode-se usar o bundleJsUrl e o bundleCssUrl
+ "builtIns":
+    {
+        "jquery": "none|latest",
+        "bootstrapJs": "none|latest",
+        "bootstrapCss": "none|latest"
+    },
+----
