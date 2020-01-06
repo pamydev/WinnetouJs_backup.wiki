@@ -8,7 +8,7 @@ Dentro da pasta Core terá:
  - version.json (para saber qual versão está sendo usada)
  - winBundleRelease.js (responsável por compilar o bundle Winnetou)
  - winConfig.json (json responsável por lista as entradas e as saídas do bundle)
- - winnetou.js (motor responsável por lidar com o vDOm)
+ - winnetou.js (motor responsável por lidar com o vDOM)
 
 == Copie a pasta core para o seu projeto e use o comando install do npm
 
