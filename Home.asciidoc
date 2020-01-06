@@ -2,7 +2,7 @@
 
 == O que é o WinnetouJs
 
-=== WinnetouJs é mais que uma biblioteca ou framework, é uma ferramenta completa de desenvolvimento para a web.
+=== WinnetouJs é mais que uma biblioteca ou framework, é uma ferramenta completa de desenvolvimento para a web. É tanto um Module Bundler quanto uma biblioteca JavaScript para a criação de interfaces de usuário.
 
 Winnetou nasceu com a ideia de ser uma biblioteca javascript de montagem de layouts via componentes manipulando o vdom, porém se tornou muito mais do que isso no momento em que começou a compilar via nodejs sua própria maneira de escrever componentes. 
 
