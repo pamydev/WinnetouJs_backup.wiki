@@ -3,6 +3,7 @@
 == Clone ou download o repositório git e use a pasta core para iniciar um novo projeto.
 
 Dentro da pasta Core terá:
+
  - package.json (responsável por instalar as dependências node do winnetoujs)
  - version.json (para saber qual versão está sendo usada)
  - winBundleRelease.js (responsável por compilar o bundle Winnetou)
