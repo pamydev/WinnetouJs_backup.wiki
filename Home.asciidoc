@@ -2,8 +2,30 @@
 
 == O que é o WinnetouJs
 
-=== WinnetouJs é mais que uma biblioteca ou frame work, é uma ferramenta completa de desenvolvimento para a web.
+=== WinnetouJs é mais que uma biblioteca ou framework, é uma ferramenta completa de desenvolvimento para a web.
+
+Winnetou nasceu com a ideia de ser uma biblioteca javascript de montagem de layouts via componentes manipulando o vdom, porém se tornou muito mais do que isso no momento em que começou a compilar via nodejs sua própria maneira de escrever componentes. 
+
+Hoje, a WinnetouJs é um bundler que junta em um único arquivo js tudo o que é necessário para rodar uma aplicação web moderna baseada em winnetou.js e trás consigo várias ferramentas que a tornam completa, por exemplo:
+
+ - Sass parser integrado;
+ - UglifyJs;
+ - BabelJs;
+
+Com essas 3 ferramentas integradas ao bundle é gerado apenas 1 arquivo js contendo tudo o que é necessário para rodar a aplicação web direto no navegador, podendo ter compatibilidade com IE9+.
+
+Com o Sass integrado, todos os seus arquivos css e scss serão compilados em apenas 1 arquivo css, minificado e compactado.
+
+O bundleWinnetou.min.js também é gerado com o arquivo .map para poder ser inspecionado pelo devtools. 
+
+Como é utilizado o BabelJs, você pode escrever seus scripts usando os mais modernos padrões e ECMASCript disponíveis, pois o babel irá compilar tudo para ES5, e com o include do polyfill:
+
+[source,html]
+----
+https://polyfill.io/v3/polyfill.min.js
+----
+você terá compatibilidade com o IE9+, sem impactar os navegadores modernos com cargas desnecessárias, pois o polyfill.io fará os cálculos necessários de acordo com a versão do browser.
 
 O arquivo winnetou.js é uma biblioteca javascript responsável por montar Layouts dinâmicos e reutilizáveis manipulando o virtual DOM dos navegadores modernos.
 
-Porém você não pode usar o arquivo winnetou.js standalone em seu código html pois o script depende de outras mágicas realizadas no momento da criação do bundle. 
+Porém você não pode usar o arquivo winnetou.js standalone em seu código html pois o script depende de outras mágicas realizadas no momento da criação do bundle, como por exemplo, pegar o arquivo construtos.html e transformá-lo em um objeto javascript manipulável.
