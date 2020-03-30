@@ -29,7 +29,7 @@ As configurações válidas para winnetou são:
 ----
 {
 
-    "construtos_path": "./construtos.html",
+    "construtos_path": "./constructos",
 
     "livereload":"winnetou", 
 
@@ -69,7 +69,8 @@ As configurações válidas para winnetou são:
     {
         "jquery": "none",
         "bootstrapJs": "none",
-        "bootstrapCss": "none"
+        "bootstrapCss": "none",
+        "bulma":"latest"
     },
 
     "extras":
@@ -96,7 +97,8 @@ As configurações válidas para winnetou são:
     {
         "jquery": "none|latest",
         "bootstrapJs": "none|latest",
-        "bootstrapCss": "none|latest"
+        "bootstrapCss": "none|latest",
+        "bulma":"none|latest"
     },
 ----
 
