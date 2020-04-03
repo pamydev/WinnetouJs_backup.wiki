@@ -1,0 +1,95 @@
+= Usando ícones com WinnetouJs
+
+O WinnetouJs trás sua própria forma de lidar com ícones pensando sempre no tamanho final de seu bundle.
+
+Para isso desenvolvemos nossa própria forma de trabalhar com ícones. 
+
+Antes, quando importávamos o script do fontawesome para usar os ícones nos apps gerados pelo Winnetoujs, o bundle final ficava com mais de 1 MB, agora foi reduzido a 7.9 KB.
+
+O conceito baseia-se em o usuário colocar na sua pasta de ícones apenas os ícones que está sendo utilizado, podendo baixar os ícones SVG diretamente da internet ou criar os seus próprios ícones usando o Adobe Illustrator, por exemplo.
+
+Para fazer download dos ícones aconselhamos o https://flaticon.com[Flaticon] (lembre-se de que se for usar os ícones gratuitos é necessário creditar o criador).
+
+== 1º Passo: Download dos Ícones
+Escolha seus ícones ou pack de ícones e adicione ao projeto winnetou, aconselhamos criar uma pasta chamada "icons" na pasta root onde esta o winBundleRelease.js
+
+== 2º Passo: Organização
+Você pode organizar por pastas os seus ícones, por exemplo:
+
+- /icons/solid
+- /icons/thin
+- /icons/material
+
+E ir colocando dentro das pastas os ícones respectivos. Este passo é opcional, visto que se pode colocar todos os ícones dentro da pasta "icons" diretamente.
+
+== 3º Passo: winConfig.json
+É necessário deixar explícito que se usará a solução de ícones gerenciada pelo WinnetouJs criando o elemente "icons" no winConfig.json, que ficará assim:
+
+[source,javascript]
+----
+"icons": [
+        "./icons/material",
+        "./icons/social"
+    ]
+----
+
+Ou simplesmente assim:
+
+[source,javascript]
+----
+"icons": [
+        "./icons"        
+    ]
+----
+
+Ou qualquer outro nome:
+
+[source,javascript]
+----
+"icons": [
+        "./iconesMenu"        
+    ]
+----
+
+== 4º Passo: Utilização
+O winBundleRelease.js irá realizar todas as mágicas necessárias para transformar os seus ícones svg em constructos winnetou, operáveis como qualquer outro.
+
+O constructo de ícones será gerado na pasta "./constructos" relativa ao path do winBundleRelease.js.
+
+Para se poder usar primeiro é necessario costurar os constructos na body no app, para que fiquem acessíveis. 
+
+Para isso adicione este bloco de código logo após o Winnetou ter sido instanciado.
+[source,javascript]
+----
+const W = new Winnetou('debug');
+W.create("winIcons", "body");
+----
+Isso fará com que os ícones fiquem disponíveis para serem usados pelo app (lembre-se de apenas disponibilizar is ícones que você realmente irá utilizar pois o foco é o tamanho final da aplicação, não queremos cometer o mesmo erro do fontawesome 😉)
+
+----
+Uma dica: Você pode criar uma pasta chamada iconsDev e outra iconsProd e deixar apenas a iconsProd setada no winConfig.js, dessa forma se você quiser usar um determinado ícone basta copiar da pasta dev para a prod e sair usando e quando não achar mais necessário usar basta apenas copiar da pasta prod para a dev.
+----
+
+=== Inserindo ícones
+Os ícones são construtos normais, então seguem a mesma regra. O único detalhe a se observar é como ficam os nomes deles. 
+
+Por regra o WinnetouJs dá um join no caminha + nome do arquivo svg, exemplo:
+
+----
+
+"./icons/material/menu.svg" => "icons_material_svg";
+
+"./icons/social/github.svg" => "icons_social_github"
+
+----
+
+Para usar basta usar o create normalmente:
+[source,javascript]
+----
+W.create('useIcon', 'body', { id: "icons_social_github" });
+----
+
+O "userIcon" é o nome do constructo de ícones. o "id" é o nome do ícone, como foi explicado acima.
+
+
+

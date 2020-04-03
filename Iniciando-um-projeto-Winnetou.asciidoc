@@ -72,14 +72,17 @@ As configurações válidas para winnetou são:
         "bootstrapCss": "none",
         "bulma":"latest"
     },
-
     "extras":
     {
         "minifyHTML": [
             "./Teste_prod.htm",
             "./Teste_dev.htm"
         ]
-    }
+    },
+    "icons": [
+        "./icons/material",
+        "./icons/social"
+    ]
 
 }
 ----
@@ -88,11 +91,12 @@ As configurações válidas para winnetou são:
 
 [source,javascript]
 ----
-> winnetou faz rebuild em tudo a cada save
-> sass recompila o arquivo sass para o output definido no output do css
- "livereload":"winnetou | sass"
+// true faz rebuild em tudo a cada save
+// O livereload cria um servidor node com watch true para todos os orings definidos no winConfig.json
 
-> Caso se queira uma versão específica pode-se usar o bundleJsUrl e o bundleCssUrl
+ "livereload": true | false
+
+// Caso se queira uma versão específica de uma lib pode-se usar o bundleJsUrl e o bundleCssUrl
  "builtIns":
     {
         "jquery": "none|latest",
