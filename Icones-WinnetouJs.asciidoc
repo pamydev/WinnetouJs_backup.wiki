@@ -89,7 +89,18 @@ Para usar basta usar o create normalmente:
 W.create('useIcon', 'body', { id: "icons_social_github" });
 ----
 
-O "userIcon" é o nome do constructo de ícones. o "id" é o nome do ícone, como foi explicado acima.
+O "useIcon" é o nome do constructo de ícones. o "id" é o nome do ícone, como foi explicado acima.
+
+== Definindo o estilo
+
+O useIcon tem um element chamado class, que pode ser alterado para o behaviour esperado.
+
+[source,javascript]
+----
+W.create('useIcon','#menu-list-compras',{id:'icons_buy', class:'icon-red'});
+----
+
+Dessa forma o WinnetouJs irá inserir o ícone `icons_buy` dentro do componente `#menu-list-compras` com a classe previamente definida nos arquivos sass `icon-red` 
 
 
 
