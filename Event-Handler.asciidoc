@@ -1,0 +1,12 @@
+= W.on();
+
+== Seguindo a linha de substituir as funções mais comuns da jquery por funções vanillaJs via WinnetouJs, temos aqui o event handler do WinnetouJs: `W.on()`
+
+[source,javascript]
+----
+W.on("click", ".navbar-burger", (el) => {
+    W.select(".navbar-menu").toggleClass("is-active");
+  });
+----
+
+Pode-se passar todos os eventos disponíveis vanillaJs como parâmetro da função on.
