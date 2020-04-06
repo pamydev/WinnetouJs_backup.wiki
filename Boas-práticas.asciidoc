@@ -1,0 +1,33 @@
+= Guia de sobrevivência WinnetouJs
+
+Algumas boas práticas e resoluções de problemas conhecidos podem ser um gás a mais em seu projeto. Temos uma lista de situações triviais conhecidas que podem ser contornadas com soluções simples.
+
+== Element no src de componentes html
+Ao colocar um element no src o devTools mostra um erro de carregamento que nada impacta no projeto, mas que pode incomodar olhos mais atentos.
+O workaround é passar o element src como um prop do componente.
+
+----
+// errado
+<img src="{{source}}"">
+
+W.create('hero','#app',{
+ source: '/images/logo.png'
+})
+
+// certo
+<img {{source}}>
+
+W.create('hero','#app',{
+ source: `src="/images/logo.png"`
+})
+
+----
+
+== Tabelas dinâmicas criadas com WinnetouJs
+
+
+
+
+
+
+
