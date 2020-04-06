@@ -1,0 +1,49 @@
+Muitos constructos são um container de componentes e as vezes queremos acessar estes componente depois de costurados em nosso app. Para isso podemos usar o `identifier` do constructo para ter acesso. Lembrando sempre que o constructo tem que dar suporte para acessar aquele componente interno ou deve-se alterar o constructo para tal função.
+
+= Na prática
+
+Digamos que temos o constructo
+
+[source,html]
+----
+<div class='winnetou'>
+
+<div id='[[mensagem]]'>
+
+   <h2>{{h2}}</h2>
+   <p id='[[p]]'>{{p}}</p>
+
+</div>
+
+</div>
+----
+
+Podemos usar da seguinte forma:
+
+[source,javascript]
+----
+W.create("mensagem","body",{
+ h2 : "Promoções",
+ p : "Conheça nossas ofertas da semana"
+}, {
+ identifier:"promo1"
+});
+----
+
+Isso irá inserir na body um constructo mensagem com o identifier `promo1`, isso significa que todos os ids internos do constructo ficam acessíveis seguindo esta regra:
+`id-win-identifier`
+Então neste caso teríamos
+`#mensagem-win-promo1` e `#p-win-promo1`
+E se quisermos mudar a cor do `p` depois de criado o constructo, basta acessar o DOM normalmente, ou usar o próprio select do WinnetouJs:
+
+[source,javascript]
+----
+W.select("#p-win-promo1").css("color","#ff0000");
+----
+
+Claro que essa é apenas um exemplo, pelas boas práticas o aconselhado seria ter um element class dentro do constructo e definir a cor já na costura do constructo, a não ser que essa mudança de cor ocorra dentro de um evento mouseover por exemplo.
+
+
+
+
+
