@@ -1,0 +1,26 @@
+Os estilos sass podem ser definidos dentro dos constructos. Basta iniciar a tag `<style>` dentro de um arquivo de constructo.
+
+[source,html]
+----
+<style>
+    .win-navbar-item {
+        color: #af6d0a !important;
+        font-style: normal;
+    }
+</style>
+<div class="winnetou">
+    <a class="win-navbar-item navbar-item {{is-active}}" id="[[navbar-item]]">
+        {{texto}}
+    </a>
+</div>
+<style>
+    .win-navbar-item-2 {
+        color: #fff !important;
+    }
+</style>
+<div class="winnetou">
+    <a class="win-navbar-item-2 navbar-item {{is-active}}" id="[[navbar-item-2]]" onclick="testePush()">
+        {{texto}}
+    </a>
+</div>
+----
