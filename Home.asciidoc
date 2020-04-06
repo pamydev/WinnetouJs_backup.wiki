@@ -43,3 +43,158 @@ O WinnetouJs pode importar via winConfig.json os seguintes BuiltIns:
 Fora os BuiltIns acima, ainda é possível importar qualquer scripts via URL ou os seus próprios, basta configurar no winConfig.json, assim você pode escrever seus scripts usando ECMAScript atual sem se preocupar com retrocompatibilidade, pois passará tudo automaticamente pelo BabelJS.
 
 O carregamento também será muito mais rápido, pois será apenas 1 arquivo ao invés de vários e todos minificados.
+
+= Instalação
+
+== Clone ou download o repositório git e use a pasta winnetoujs para iniciar um novo projeto.
+
+Dentro da pasta winnetoujs terá:
+
+ - package.json (responsável por instalar as dependências node do winnetoujs)
+ - version.json (para saber qual versão está sendo usada)
+ - winBundleRelease.js (responsável por compilar o bundle Winnetou)
+ - winConfig.json (json responsável por lista as entradas e as saídas do bundle)
+ - winnetou.js (motor responsável por lidar com o vDOM)
+ - winnetouBulma.js (scripts responsáveis pelas interações bulma)
+
+== Copie a pasta winnetoujs para o seu projeto e use o comando install do npm
+
+[source,javascript]
+----
+npm install
+----
+
+Isso fará com que as dependências winnetou sejam instaladas.
+
+= Configuração
+
+== Arquivo winConfig.json
+
+As configurações válidas para winnetou são:
+
+[source,javascript]
+----
+{
+
+    "constructos": "./constructos",
+
+      "constructosUrl": [
+        "https://meuSite.s3.amazonaws.com/winnetoujs-repository/hero_appends_s3.htm"
+    ],
+
+    "livereload": true, 
+
+    "outputs":
+    {
+
+        "js": "./_public/js",
+        "css": "./_public/css"
+
+    },
+
+    "bundleJsUrl": [],
+
+    "bundleCssUrl": [],
+
+    "js": [
+        "./_public__dev__/js",
+        "./_public__dev__/js2",
+        "./classes.js",
+        "./motor.js",
+        "./inexistente.js"
+    ],
+
+    "css": [
+        "./_public__dev__/css",
+        "./_public__dev__/css2",
+        "./estilo.css"
+
+    ],
+
+    "sass": [
+        "./_public__dev__/sass",
+        "./estilos.scss"
+    ],
+
+    "builtIns":
+    {
+        "jquery": "none",
+        "bootstrapJs": "none",
+        "bootstrapCss": "none",
+        "bulma":"latest",
+        "winnetouBulmaJs": "latest"
+    },
+    "extras":
+    {
+        "minifyHTML": [
+            "./Teste_prod.htm",
+            "./Teste_dev.htm"
+        ]
+    },
+    "icons": [
+        "./icons/material",
+        "./icons/social"
+    ]
+
+}
+----
+
+=== Opções válidas para o arquivo de configuração
+
+[source,javascript]
+----
+// true faz rebuild em tudo a cada save
+// O livereload cria um servidor node com watch true para todos os orings definidos no winConfig.json
+
+ "livereload": true | false
+
+// Caso se queira uma versão específica de uma lib pode-se usar o bundleJsUrl e o bundleCssUrl
+ "builtIns":
+    {
+        "jquery": "none|latest",
+        "bootstrapJs": "none|latest",
+        "bootstrapCss": "none|latest",
+        "bulma":"none|latest",
+        "winnetouBulmaJs": "none|latest"
+
+    },
+----
+
+= O HTML inicial
+
+O fonte html indicado é o seguinte:
+
+
+[source,html]
+----
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <link rel="stylesheet" href="./_public/css/bundleWinnetouStyles.min.css">
+    <title>Tutorial WinnetouJs 1</title>
+</head>
+<body>
+
+	"Olá Mundo!!"
+
+	<!-- para suporte no Ie9+ -->
+	<script src="https://polyfill.io/v3/polyfill.min.js"></script>
+	<!-- bundleWinnetou -->
+    <script src="./_public/js/bundleWinnetou.min.js"></script>
+</body>
+
+</html>
+----
+
+= Rodando o WinnetouJs
+
+Depois de configurar o winConfig.json execute o seguinte comando para gerar o bundle:
+
+[source,javascript]
+----
+node winBundleRelease.js
+----
+
+E os bundles estarão disponíveis nas pastas configuradas no json do winConfig.
