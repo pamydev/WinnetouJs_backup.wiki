@@ -36,7 +36,7 @@ As configurações válidas para winnetou são:
         "https://meuSite.s3.amazonaws.com/winnetoujs-repository/hero_appends_s3.htm"
     ],
 
-    "livereload":"winnetou", 
+    "livereload": true, 
 
     "outputs":
     {
