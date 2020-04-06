@@ -1,0 +1,64 @@
+= W.navigation();
+
+== Criando navegação entre as screens e interações de um projeto WinnetouJs
+
+WinnetouJs surgiu com a ideia de ser rápido e fácil de usar. Para isso, já trás consigo a função nativa de navegação do app.
+
+Usando a API History dos navegadores, o WinnetouJs é capaz de criar telas dinâmicas mudando a URL sem recarregar todo o projeto, apenas manipulando o DOM. 
+
+Existem duas formas de fazer isso, a serverless e a serverful. A simples (serverless) irá funcionar em qualquer página html que use o bundle do winnetou, html puro, porém perde a função de alterar a url, já a serverful pode usar das mudanças de url, mas precisa de uma pequena implementação no backend para atingir suas funções máximas.
+
+== Como funciona
+Tanto a solução less ou full, o funcionamento é o mesmo, se passar um url por parâmetro para o método `navigation` que irá executar uma função previamente associada a esta string. Para isso precisamos criar uma const global em nosso projeto chamada `WINNETOU_ROUTES`, que será um objeto preenchido por funções apontadas por strings, as strings são as rotas da url.
+
+== Preparando para trabalhar com Winnetou Navigation
+A primeira coisa a ser feita é criar a const`WINNETOU_ROUTES` e passar a primeira função, que será a home de nosso app. Mesmo na solução serverless, é necessário ter essa rota definida para quando usando o botão voltar do navegador ou do smartphone, pois quando não tiver mais para onde voltar o WinnetouJs irá direcionar para a rota `"\"`.
+
+[source,javascript]
+----
+const WINNETOU_ROUTES = {
+    "/": () => {
+        document.title = "Página Inicial";
+        render();
+    },
+};
+----
+
+Como boa prática, aconselhamos a definir essa const em um arquivo único, separado, dentro da pasta `js_origin` do projeto winnetou, visto que essa const irá tratar de toda lógica de navegação de nossa aplicação
+
+== Serverless
+Na solução server less, a primeira rota "/" não será chamada, então é necessário chamar a função `render()` manualmente quando o app é aberto.
+
+[source,html]
+----
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8" />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1"
+        />
+        <link
+            rel="stylesheet"
+            href="./_public/css/bundleWinnetouStyles.min.css"
+        />
+        <title>
+            Protocolos
+        </title>
+    </head>
+
+    <body>
+        <div id="app"></div>
+
+        <!-- para suporte no Ie9+ -->
+        <script src="https://polyfill.io/v3/polyfill.min.js"></script>
+        <!-- bundleWinnetou -->
+        <script src="./_public/js/bundleWinnetou.min.js"></script>
+        <script>
+            render();
+        </script>
+    </body>
+</html>
+----
+
