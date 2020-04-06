@@ -1,0 +1,24 @@
+O WinnetouJs não utiliza jquery em sua base de código, mas trás com sigo uma série de facilitadores dentro do método `select` que tentam deixar as rotinas mais utilizadas sobre manipulação de DOM acessíveis e leves. 
+
+Assim como era na jquery, no winnetoujs pode-se usar um `#id`, uma `.classe` inteira ou uma `tag` html.
+
+[source,javascript]
+----
+ W.select(".navbar-menu").toggleClass("is-active");
+ W.select(".navbar-menu").html("Texto adicionado com winnetou select");
+----
+
+= Métodos disponíveis
+
+* .html
+* .append
+* .prepend
+* .css
+* .togleClass
+* .fadeOut
+* .fadeIn
+
+
+
+
+
