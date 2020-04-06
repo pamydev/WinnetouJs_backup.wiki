@@ -1,3 +1,5 @@
+= Recebendo o string html do constructo
+
 Muitas vezes vamos precisar chamar um constructo para ser costurado inline, seja na própria criação de um constructo ou em alguma outra parte dinâmica do código. 
 
 Um dos cenários mais recorrentes é na utilização de ícones.
