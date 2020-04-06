@@ -204,6 +204,8 @@ Neste servidor de exemplo apenas pegamos os parâmetros da url e passamos por pa
 </html>
 ----
 
+O que este pequeno server faz é apenas transformar os params da rota em variáveis javascript que podem ser passadas para o WINNETOU_ROUTES e assim chamar a função correspondente imediatamente.
+
 
 
 
