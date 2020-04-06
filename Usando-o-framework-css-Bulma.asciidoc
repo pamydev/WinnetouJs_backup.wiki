@@ -1,0 +1,76 @@
+O WinnetouJs usa e recomenda https://bulma.io[Bulma] por se tratar de um framework css puro, sem nenhuma dependência de javascript, deixando a interação por conta do usuário, dessa forma podemos desenvolver nossas próprias soluções para cada constructo importado no projeto.
+
+= Como usar
+
+== Adicionar ao winConfig.json
+
+[source,javascript]
+----
+"builtIns": {
+        "bulma": "latest",
+        "winnetouBulmaJs": "latest"
+    }
+----
+
+Isso irá acrecentar ao bundle CSS todo o código sass da Bulma, ficando disponível em todo o projeto. O `winnetouBulmaJs` é necessário para as interações básicas préprogramadas pelo WinnetouJs, porém talvés não seja necessário usá-lo caso o componente que você está importando já venha com sua solução javascript junto.
+
+== Constructos Bulma
+Os componentes Bulma podem ser convertidos em constructos facilmente:
+
+[source,html]
+----
+<div class="winnetou">
+    <section class="hero is-warning is-fullheight" id="[[hero]]">
+        <!-- Hero head: will stick at the top -->
+        <div class="hero-head">
+            <header class="navbar">
+                <div class="container">
+                    <div class="navbar-brand">
+                        <a class="navbar-item">
+                            <img {{source}} alt="Logo">
+                        </a>
+                        <span class="navbar-burger burger" data-target="navbarMenuHeroC">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </span>
+                    </div>
+                    <div id="navbarMenuHeroC" class="navbar-menu">
+                        <div class="navbar-end" id="[[navbar]]">
+
+                        </div>
+                    </div>
+                </div>
+            </header>
+        </div>
+
+        <!-- Hero content: will be in the middle -->
+        <div class="hero-body">
+            <div class="container has-text-centered">
+                <h1 class="title">
+                    Title
+                </h1>
+                <h2 class="subtitle">
+                    Subtitle
+                </h2>
+            </div>
+        </div>
+
+        <!-- Hero footer: will stick at the bottom -->
+        <div class="hero-foot">
+            <nav class="tabs is-boxed is-fullwidth">
+                <div class="container">
+                    <ul>
+                        <li class="is-active"><a>Overview</a></li>
+                        <li><a>Modifiers</a></li>
+                        <li><a>Grid</a></li>
+                        <li><a>Elements</a></li>
+                        <li><a>Components</a></li>
+                        <li><a>Layout</a></li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
+    </section>
+</div>
+---- 
