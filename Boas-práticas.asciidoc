@@ -25,6 +25,37 @@ W.create('hero','#app',{
 
 == Tabelas dinâmicas criadas com WinnetouJs
 
+Teoricamente qualquer componente html existente pode ser usado para instancia um constructo winnetou, porém existe um comportamento conhecido do Google Chrome que altera o html de tabelas quando inseridas via VDOM, fazendo que apenas instancias de `table` sejam aceitas.
+
+[source,html]
+----
+<!-- certo -->
+<table class="winnetou">
+	<tr id="[[tabela]]">
+	  <td>{{ nome }}</td>
+	  <td>{{ uid }}</td>
+	  <td>{{ plano }}</td>
+	  <td>{{ subscription }}</td>
+	  <td>{{ criado }}</td>
+	  <td>{{ proxima }}</td>
+	  <td>{{ metodo }}</td>
+	</tr>
+</table>
+
+<!-- errado -->
+<div class="winnetou">
+	<tr id="[[tabela]]">
+	  <td>{{ nome }}</td>
+	  <td>{{ uid }}</td>
+	  <td>{{ plano }}</td>
+	  <td>{{ subscription }}</td>
+	  <td>{{ criado }}</td>
+	  <td>{{ proxima }}</td>
+	  <td>{{ metodo }}</td>
+	</tr>
+</div>
+----
+
 
 
 
