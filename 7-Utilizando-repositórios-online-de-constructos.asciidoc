@@ -1,0 +1,34 @@
+Você não precisa fazer download de um constructo para utilizá-lo em seu projeto, caso o constructo tenha uma página html no padrão WinnetouJs válida e acessível ele pode ser importado diretamente no winConfig.json, bem como seus inlineStyles e o arquivo .js que o acompanha.
+
+== Importando constructos de repositórios online
+
+Adicione o url do constructo no winConfig.json (_URL ficticia para exemplo educacional apenas_)
+
+[source,javascript]
+----
+"constructosUrl":[
+
+    "https://repositorio.com/HeroBulmaConstructo.html",
+    "https://repositorio.com/HeroBulmaAlert.html"
+
+],
+"bundleJsUrl": [
+
+    "https://repositorio.com/BulmaWinnetou.js"
+
+]
+----
+
+O javascript é opcional e depende do criador fornecer.
+
+O css pode vir inline dentro do constructo ou não, sempre leia as docs do constructo.
+
+
+
+
+
+
+
+
+
+
