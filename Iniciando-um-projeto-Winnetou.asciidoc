@@ -1,6 +1,6 @@
 = Instalação
 
-== Clone ou download o repositório git e use a pasta core para iniciar um novo projeto.
+== Clone ou download o repositório git e use a pasta winnetoujs para iniciar um novo projeto.
 
 Dentro da pasta Core terá:
 
@@ -9,6 +9,7 @@ Dentro da pasta Core terá:
  - winBundleRelease.js (responsável por compilar o bundle Winnetou)
  - winConfig.json (json responsável por lista as entradas e as saídas do bundle)
  - winnetou.js (motor responsável por lidar com o vDOM)
+ - winnetouBulma.js (scripts responsáveis pelas interações bulma)
 
 == Copie a pasta core para o seu projeto e use o comando install do npm
 
@@ -29,7 +30,11 @@ As configurações válidas para winnetou são:
 ----
 {
 
-    "construtos_path": "./constructos",
+    "constructos": "./constructos",
+
+      "constructosUrl": [
+        "https://meuSite.s3.amazonaws.com/winnetoujs-repository/hero_appends_s3.htm"
+    ],
 
     "livereload":"winnetou", 
 
@@ -70,7 +75,8 @@ As configurações válidas para winnetou são:
         "jquery": "none",
         "bootstrapJs": "none",
         "bootstrapCss": "none",
-        "bulma":"latest"
+        "bulma":"latest",
+        "winnetouBulmaJs": "latest"
     },
     "extras":
     {
