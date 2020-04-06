@@ -12,7 +12,7 @@ Existem duas formas de fazer isso, a serverless e a serverful. A simples (server
 Tanto a solução less ou full, o funcionamento é o mesmo, se passar um url por parâmetro para o método `navigation` que irá executar uma função previamente associada a esta string. Para isso precisamos criar uma const global em nosso projeto chamada `WINNETOU_ROUTES`, que será um objeto preenchido por funções apontadas por strings, as strings são as rotas da url.
 
 == Preparando para trabalhar com Winnetou Navigation
-A primeira coisa a ser feita é criar a const`WINNETOU_ROUTES` e passar a primeira função, que será a home de nosso app. Mesmo na solução serverless, é necessário ter essa rota definida para quando usando o botão voltar do navegador ou do smartphone, pois quando não tiver mais para onde voltar o WinnetouJs irá direcionar para a rota `"\"`.
+A primeira coisa a ser feita é criar a const `WINNETOU_ROUTES` e passar a primeira função, que será a home de nosso app. Mesmo na solução serverless, é necessário ter essa rota definida para quando usando o botão voltar do navegador ou do smartphone, pois quando não tiver mais para onde voltar o WinnetouJs irá direcionar para a rota `"\"`.
 
 [source,javascript]
 ----
@@ -61,4 +61,177 @@ Na solução server less, a primeira rota "/" não será chamada, então é nece
     </body>
 </html>
 ----
+
+== Serverless e Serverful
+A partir daqui é igual tanto para um quanto para outro. 
+
+=== WINNETOU_ROUTES
+Será nessa constante que iremos definir toda a regra de negócio da navigation. 
+
+A diferença para less e ful e que no primeiro a url não irá mudar, apenas isso. O behaviour será o mesmo. E no ful fica a critério do desenvolvedor em criar uma lógica para tornar a url acessível via server side render ou com a solução winnetou que mostramos mais abaixo, porém é facultativo.
+
+____
+Como boa prática se aconselha a configurar o servidor para servir a rota caso o usuário entre por uma rota específica no sistema sim, não fazê-lo impacta diretamente na experiência do usuário.
+____
+
+
+Cada ação que necessita que se volte clicando em voltar no navegador ou smartphone (iremos chamar de popstate) deve ser chamada pela sua rota específica.
+
+[source,javascript]
+----
+const WINNETOU_ROUTES = {
+    "/profiles/contacts": () => {
+        document.title = "Meus Contatos";
+        W.create(
+            "hero",
+            "#app",
+            { titulo: "Meus Contatos" },
+            { clear: true }
+        );
+    },
+    "/": () => {
+        document.title = "Página Inicial";
+        render();
+    },
+};
+----
+
+=== Como chamar a rota
+Para se chamar a rota e dar trigger na função correspondente basta usar o `navigate`
+
+[source,javascript]
+----
+W.navigate("/profiles/contacts")
+----
+
+Isso fará com que a função corresponde seja chamada, no caso do nosso exemplo acima, irá costurar o constructo hero na div `#app`, dando um `clear`. Quando o usuário der um popstate, irá voltar para a url anterior, no caso `"/"`, que chama a função render();
+
+Dessa forma se pode montar toda a regra de negócio de navegação do app a partir das rotas e das funções que chamam.
+
+== Serverful 
+
+=== Solução WinnetouJs para melhorar a UX do app
+
+Pode-se usar SSR (Server Side Render) para servidor o conteúdo do app, o que requer um conhecimento grande em backend, e fazer que a mesma página montada com Winnetou no frontend seja gerada no backend ao se chamar a rota "/profiles/contacts". Implementada da forma correta com service workers e cache essa pode ser a solução mais indicada. Porém temos uma solução elegante e rápida que pode ser implementada em um servidor node rodando com express que é altamente recomendada.
+
+No nosso exemplo usamos NodeJs, Express e EJS.
+
+`server.js`
+[source,javascript]
+----
+var express = require('express');
+var app = express();
+var path = require('path');
+app.use(express.static(__dirname + "/_public"));
+app.set("view engine", "ejs");
+app.set("views", __dirname + "/_views");
+
+app.get('/', (request, response) => {
+    response.render("protocolos", {
+        action1: false,
+        action2: false,
+        action3: false
+    })
+
+});
+
+app.get("/:action1", (request, response) => {
+    response.render("protocolos", {
+        action1: request.params.action1,
+        action2: false,
+        action3: false
+    })
+})
+
+app.get("/:action1/:action2", (request, response) => {
+    response.render("protocolos", {
+        action1: request.params.action1,
+        action2: request.params.action2,
+        action3: false
+    })
+})
+
+app.get("/:action1/:action2/:action3", (request, response) => {
+    response.render("protocolos", {
+        action1: request.params.action1,
+        action2: request.params.action2,
+        action3: request.params.action3
+    })
+})
+
+app.listen(8080);
+console.clear();
+console.log("Rodando no localhost:8080")
+
+----
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
