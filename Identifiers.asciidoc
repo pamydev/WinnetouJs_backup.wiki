@@ -1,3 +1,5 @@
+=Referenciando um componente dentro de um constructo
+
 Muitos constructos são um container de componentes e as vezes queremos acessar estes componente depois de costurados em nosso app. Para isso podemos usar o `identifier` do constructo para ter acesso. Lembrando sempre que o constructo tem que dar suporte para acessar aquele componente interno ou deve-se alterar o constructo para tal função.
 
 = Na prática
