@@ -1,0 +1,16 @@
+= Guia de termos comuns usados no WinnetouJs
+
+== Constructo
+Nome dado ao componente html criado pelo Winnetoujs. 
+Dizemos que os construtos são _costurados_ na aplicação, podendo ser uma tag, uma classe ou um id.
+Para se definir um constructo precisa-se obrigatoriamente ter a classe `winnetou` para se identificar um componente winnetou. Qualquer container pode ser usado para definir um constructo, porém se indica `div`.
+
+== Elements
+Nome dados aos textos substituíveis de um construto. São identificados por `[[ element-id ]]` e `{{element-text}}`.
+
+== Winnetou Bundle Js
+Arquivo `.min.js` gerado ao rodar o comando `sudo node winBundleRelease.js`.
+O bundle do winnetou irá reunir tudo em uma arquivo só, minificado pelo uglify e transpilado pelo babel.
+
+== Winnetou Bundle Css
+Arquivo `.min.css` gerado pelo winnetou bundle. Irá pegar todos os arquivos `.sass`, `.scss` e `.css` e reunir em um único arquivo css, minificado pelo Uglify e transpilado pelo Sass. Também irá compilar o `InlineStyles`.
