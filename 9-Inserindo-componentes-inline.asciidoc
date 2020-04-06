@@ -1,0 +1,16 @@
+Muitas vezes vamos precisar chamar um constructo para ser costurado inline, seja na própria criação de um constructo ou em alguma outra parte dinâmica do código. 
+
+Um dos cenários mais recorrentes é na utilização de ícones.
+
+= W.pull();
+
+Diferente do método `create` que precisa de um output, o método pull devolve uma string html com o constructo chamado, podendo ser inserido via `html()`
+
+[source,javascript]
+----
+const github = W.pull('useIcon',{id:'icons_github'});
+
+W.create('navbar-item',"#navbar-win-main",{
+ texto: `${github} GitHub`
+});
+----
