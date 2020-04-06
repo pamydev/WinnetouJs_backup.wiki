@@ -108,7 +108,9 @@ As configurações válidas para winnetou são:
         "jquery": "none|latest",
         "bootstrapJs": "none|latest",
         "bootstrapCss": "none|latest",
-        "bulma":"none|latest"
+        "bulma":"none|latest",
+        "winnetouBulmaJs": "none|latest"
+
     },
 ----
 
