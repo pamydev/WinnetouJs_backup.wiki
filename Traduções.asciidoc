@@ -1,0 +1,124 @@
+= W.lang() e W.changeLang()
+
+O WinnetouJs já vem com a solução para suporte a traduçoes do seu app através de arquivos xml de traduções.
+
+== Como funciona
+Dentro da pasta winnetoujs do seu projeto defina uma pasta chamada `translations` e dentro dela coloque os arquivos xml das traduções. 
+
+No `winConfig.json` adicione o seguinte parâmetro:
+
+[source,javascript]
+----
+"defaultLang": "en-US"
+----
+
+Com este parâmetro você está dizendo que irá usar o recurso de tradução nativo do Winnetou, para isso, você deve chamar o seu primeiro `navigation` dentro de uma função com callback chamada `W.lang()`
+
+[source,javascript]
+----
+W.lang(function () {
+    W.navigation("<%-action%>");
+});
+----
+
+Ou seja
+
+[source,html]
+----
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8" />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1"
+        />
+        <link
+            rel="stylesheet"
+            href="/css/bundleWinnetouStyles.min.css"
+        />
+        <title>Protocolos</title>
+    </head>
+
+    <body>
+        <% var action = (action1!=false?"/"+action1:"/") +
+        (action2!=false?"/"+action2:"") +
+        (action3!=false?"/"+action3:"") %>
+
+        <button onclick="W.changeLang('pt-BR')">Português</button>
+        <button onclick="W.changeLang('en-US')">Inglês</button>
+
+        <div id="app"></div>
+
+        <!-- para suporte no Ie9+ -->
+        <script src="https://polyfill.io/v3/polyfill.min.js"></script>
+        <!-- bundleWinnetou -->
+        <script src="/js/bundleWinnetou.min.js"></script>
+
+        <script>
+            W.lang(function () {
+                W.navigation("<%-action%>");
+            });
+        </script>
+    </body>
+</html>
+----
+
+== Padrão XML
+
+`/winnetoujs/translations/pt-BR.xml`
+[source,html]
+----
+<winnetou translation-version="0.0.1" lang="en-Us" author="Winnetou Kaue" github="ksedrez">
+    <heroTitle default="Welcome to Amazon">Bem-vindo a Amazon</heroTitle>
+    <heroSubtitle default="Buy books with 70% off">Compre livros com 70% de desconto</heroSubtitle>
+</winnetou>
+----
+
+`/winnetoujs/translations/en-US.xml`
+[source,html]
+----
+<winnetou translation-version="0.0.1" lang="en-Us" author="Winnetou Kaue" github="ksedrez">
+    <heroTitle default="Welcome to Amazon">Welcome to Amazon</heroTitle>
+    <heroSubtitle default="Buy books with 70% off">Buy books with 70% off</heroSubtitle>
+</winnetou>
+----
+
+No default pode-se usar a linguagem de preferência.
+
+____
+Como boa prática aconselhamos o parâmetro `default` ser em inglês.
+____
+
+Salve os arquivos de tradução dentro da pasta `translations` para que fiquem disponíveis para uso.
+
+== Como usar
+Ao definir o `defaultLang` no winConfig, você pode chamar as string usando o recurso `string` do WinnetouJs
+[source,javascript]
+----
+W.create(
+    "hero",
+    "#app",
+    {
+        source: `src="https://logodownload.org/wp-content/uploads/2014/04/amazon-logo.png"`,
+        Title: W.string.heroTitle,
+        Subtitle: W.string.heroSubtitle,
+    },
+    {
+        identifier: "main",
+        clear: true,
+    }
+);
+----
+
+O recurso `string` pega cada uma das tags do arquivo xml e deixa disponível para uso.
+
+
+== Trocar uma linguagem
+Use o método `W.changeLang()` para mudar uma linguagem. Após carregar as frases, o app será recarregado.
+
+[source,html]
+----
+<button onclick="W.changeLang('pt-BR')">Português</button>
+<button onclick="W.changeLang('en-US')">Inglês</button>
+----
