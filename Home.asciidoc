@@ -36,9 +36,11 @@ Porém você não pode usar o arquivo winnetou.js standalone em seu código html
 
 O WinnetouJs pode importar via winConfig.json os seguintes BuiltIns:
 
+- Bulma (recomendado)
+- winnetouBulma
 - Bootstrap (js e css);
-- JqueryJS
-- Font Awesome
+- JqueryJS (não recomendado, winnetou usa http://vanilla-js.com/[vanillaJs])
+
 
 Fora os BuiltIns acima, ainda é possível importar qualquer scripts via URL ou os seus próprios, basta configurar no winConfig.json, assim você pode escrever seus scripts usando ECMAScript atual sem se preocupar com retrocompatibilidade, pois passará tudo automaticamente pelo BabelJS.
 
@@ -47,6 +49,10 @@ O carregamento também será muito mais rápido, pois será apenas 1 arquivo ao 
 = Instalação
 
 == Clone ou download o repositório git e use a pasta winnetoujs para iniciar um novo projeto.
+
+____
+Para usar o map das funções originais do seu javascript você deve colocar a pasta winnetoujs dentro da pasta publica do seu projeto e definir o parâmetro `map` como `true` no winConfig.json.
+____
 
 Dentro da pasta winnetoujs terá:
 
