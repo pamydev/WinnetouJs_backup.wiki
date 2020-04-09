@@ -1,0 +1,39 @@
+= W.ajax();
+
+Requisições ajax com opção de cache 
+
+== Como usar
+
+[source,javascript]
+----
+W.ajax(
+    {
+        url: "/testeAjax",
+        data: {
+            nome: "winnetou bilhalva",
+        },
+        cacheOnly: true,
+        recache: true,
+        method: "POST",
+    },
+    (e, s) => {
+        console.log(e, s);
+    }
+);
+----
+
+== Cache
+As opções de cache são (booleans):
+
+ - cacheOnly
+ - recache
+ - cacheThenServer
+
+=== cacheOnly
+Recebe apenas o que estiver salvo no client storage, sem fazer consulta ao servidor.
+
+=== recache
+Deve ser usado junto com o cacheOnly. Usado para salvar a resposta do servidor depois que a resposta do client storage foi recebida.
+
+=== cacheThenServer
+cacheOnly e recache devem ser false. Usado para enviar duas respostas, a primeira do client storage e a segunda do servidor.

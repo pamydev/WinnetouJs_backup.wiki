@@ -2,6 +2,10 @@
 
 O WinnetouJs já vem com a solução para suporte a traduçoes do seu app através de arquivos xml de traduções.
 
+____
+Atenção, as traduções só funcionam em modo serverful.
+____
+
 == Como funciona
 Dentro da pasta winnetoujs do seu projeto defina uma pasta chamada `translations` e dentro dela coloque os arquivos xml das traduções. 
 
