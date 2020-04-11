@@ -31,8 +31,7 @@ npm i
     "builtIns": {
         "bulma": "latest",
         "winnetouBulmaJs": "latest"
-    },
-    "icons": ["./icons"]
+    }
 }
 
 ----
@@ -110,6 +109,39 @@ console.log("Rodando no localhost:8080");
 
 ----
 
+Crie as rotas do navigate no arquivo actions.js
+[source,javascript]
+----
+/**
+ * @tutorial W.navigation('/profiles/contacts"');
+ */
+const WINNETOU_ROUTES = {
+    "/": () => {
+        document.title = "Home";
+        render();
+        screenScroll("screen-win-pagina1", "direct");
+    },
+    "/pagina1": () => {
+        document.title = "Página 1";
+        screenScroll("screen-win-pagina1");
+    },
+    "/pagina2": () => {
+        document.title = "Página 2";
+        screenScroll("screen-win-pagina2");
+    },
+    "/pagina3": () => {
+        document.title = "Página 3";
+        screenScroll("screen-win-pagina3");
+    },
+    "/404": () => {
+        document.title = "Lost in space";
+        document.write("<h1>Winnetou JS</h1><h2>Lost in the space</h2><p>404</p>");
+    },
+};
+
+
+----
+
 Crie a pasta `_views` e adicione o arquivo `app.ejs`
 
 == app.ejs
@@ -141,12 +173,13 @@ Crie a pasta `_views` e adicione o arquivo `app.ejs`
         <script src="/js/bundleWinnetou.min.js"></script>
 
         <script>
-            W.lang(function () {
+           
                 W.navigate("/");
+
                 <%if(action!="/"){%>
-                W.navigate("<%-action%>");
+                    W.navigate("<%-action%>");
                 <%}%>
-            });
+            
         </script>
     </body>
 </html>
@@ -223,6 +256,7 @@ Crie a pasta `_views` e adicione o arquivo `app.ejs`
 ----
 
 === menus.html
+
 [source,html]
 ----
 <div class="winnetou">
@@ -274,7 +308,6 @@ Crie a pasta `_views` e adicione o arquivo `app.ejs`
         }
     }
 </style>
-
 
 ----
 
