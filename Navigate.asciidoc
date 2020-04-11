@@ -1,4 +1,4 @@
-= W.navigation();
+= W.navigate();
 
 == Criando navegação entre as screens e interações de um projeto WinnetouJs
 
@@ -9,9 +9,9 @@ Usando a API History dos navegadores, o WinnetouJs é capaz de criar telas dinâ
 Existem duas formas de fazer isso, a serverless e a serverful. A simples (serverless) irá funcionar em qualquer página html que use o bundle do winnetou, html puro, porém perde a função de alterar a url, já a serverful pode usar das mudanças de url, mas precisa de uma pequena implementação no backend para atingir suas funções máximas.
 
 == Como funciona
-Tanto a solução less ou full, o funcionamento é o mesmo, se passar um url por parâmetro para o método `navigation` que irá executar uma função previamente associada a esta string. Para isso precisamos criar uma const global em nosso projeto chamada `WINNETOU_ROUTES`, que será um objeto preenchido por funções apontadas por strings, as strings são as rotas da url.
+Tanto a solução less ou full, o funcionamento é o mesmo, se passar um url por parâmetro para o método `navigate` que irá executar uma função previamente associada a esta string. Para isso precisamos criar uma const global em nosso projeto chamada `WINNETOU_ROUTES`, que será um objeto preenchido por funções apontadas por strings, as strings são as rotas da url.
 
-== Preparando para trabalhar com Winnetou Navigation
+== Preparando para trabalhar com Winnetou navigate
 A primeira coisa a ser feita é criar a const `WINNETOU_ROUTES` e passar a primeira função, que será a home de nosso app. Mesmo na solução serverless, é necessário ter essa rota definida para quando usando o botão voltar do navegador ou do smartphone, pois quando não tiver mais para onde voltar o WinnetouJs irá direcionar para a rota `"\"`.
 
 [source,javascript]
@@ -66,7 +66,7 @@ Na solução server less, a primeira rota "/" não será chamada, então é nece
 A partir daqui é igual tanto para um quanto para outro. 
 
 === WINNETOU_ROUTES
-Será nessa constante que iremos definir toda a regra de negócio da navigation. 
+Será nessa constante que iremos definir toda a regra de negócio da navigate. 
 
 A diferença para less e ful e que no primeiro a url não irá mudar, apenas isso. O behaviour será o mesmo. E no ful fica a critério do desenvolvedor em criar uma lógica para tornar a url acessível via server side render ou com a solução winnetou que mostramos mais abaixo, porém é facultativo.
 
@@ -203,9 +203,9 @@ Neste servidor de exemplo apenas pegamos os parâmetros da url e passamos por pa
         <script src="/js/bundleWinnetou.min.js"></script>
 
         <script>
-           W.navigation("<%-action%>");    
+           W.navigate("<%-action%>");    
            // nunca chame a const WINNETOU_ROUTES diretamente, 
-           // use sempre o navigation, pois tem validação e suporte a erros 404.       
+           // use sempre o navigate, pois tem validação e suporte a erros 404.       
         </script>
     </body>
 </html>

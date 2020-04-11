@@ -1,0 +1,148 @@
+= Iniciando um projeto slideScreen do zero.
+
+Vamos construir rapidamente um projeto com telas dinâmicas usando o slideScreen do WinnetouJS.
+
+== Configurando o scaffolding 
+image::https://trello-attachments.s3.amazonaws.com/5d9f57e438e5473dea599d1c/5e87e42f33767b6596c98f20/2998420a439f9734b23bf96ce24d1842/image.png[basic structure]
+
+A estrutura básica de um projeto winnetou normalmente começa assim.
+
+== Configurando o winConfig.json
+[source,javascript]
+----
+{
+    "livereload": true,
+    "outputs": {
+        "js": "../js",
+        "css": "../css"
+    },
+    "constructos": ["./constructos", "./slideScreens.html"],
+    "js": ["./js_origin", "./slideScreens.js"],
+    "map": true,
+    "css": ["./css_origin"],
+    "sass": ["./sass_origin"],
+    "builtIns": {
+        "bulma": "latest",
+        "winnetouBulmaJs": "latest"
+    },
+    "icons": ["./icons"]
+}
+
+----
+
+== package.json
+
+[source,javascript]
+----
+{
+    "name": "projeto_winnetou_slidescreens",
+    "main": "server.js",
+    "scripts": {
+        "start": "node server.js"
+    },
+    "dependencies": {
+        "express": "^4.17.1",
+        "ejs": "^3.0.2",
+        "body-parser": "^1.19.0"
+    }
+}
+
+----
+
+`npm i`
+
+== server.js
+
+[source,javascript]
+----
+var express = require("express");
+var app = express();
+var path = require("path");
+app.use(express.static(__dirname + "/_public"));
+app.set("view engine", "ejs");
+app.set("views", __dirname + "/_views");
+var bodyParser = require("body-parser");
+app.use(bodyParser.json());
+app.use(bodyParser.urlencoded({ extended: true }));
+
+app.get("/", (request, response) => {
+    response.render("app", {
+        action1: false,
+        action2: false,
+        action3: false,
+    });
+});
+
+app.get("/:action1", (request, response) => {
+    response.render("app", {
+        action1: request.params.action1,
+        action2: false,
+        action3: false,
+    });
+});
+
+app.get("/:action1/:action2", (request, response) => {
+    response.render("app", {
+        action1: request.params.action1,
+        action2: request.params.action2,
+        action3: false,
+    });
+});
+
+app.get("/:action1/:action2/:action3", (request, response) => {
+    response.render("app", {
+        action1: request.params.action1,
+        action2: request.params.action2,
+        action3: request.params.action3,
+    });
+});
+
+app.listen(8080);
+console.clear();
+console.log("Rodando no localhost:8080");
+
+----
+
+Crie a pasta `_views` e adicione o arquivo `app.ejs`
+
+== app.ejs
+
+[source,html]
+----
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Gotu&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="/css/bundleWinnetouStyles.min.css" />
+        <title>App WinnetouJs</title>
+    </head>
+
+    <body>
+        <% var action = (action1!=false?"/"+action1:"/") + (action2!=false?"/"+action2:"")
+        + (action3!=false?"/"+action3:"") %>
+
+        <div id="app"></div>
+
+        <!-- para suporte no Ie9+ -->
+        <script src="https://polyfill.io/v3/polyfill.min.js"></script>
+        <!-- bundleWinnetou -->
+        <script src="/js/bundleWinnetou.min.js"></script>
+
+        <script>
+            W.lang(function () {
+                W.navigate("/");
+                <%if(action!="/"){%>
+                W.navigate("<%-action%>");
+                <%}%>
+            });
+        </script>
+    </body>
+</html>
+
+
+----

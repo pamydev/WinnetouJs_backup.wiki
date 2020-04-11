@@ -1,0 +1,135 @@
+= Winnetou Slide Screen
+
+[source,javascript]
+----
+W.create(
+    "slideScreen", 
+    "#app", 
+    {}, 
+    { identifier: "main" }
+);
+----
+
+== API
+
+=== winConfig.js
+
+[source,javascript]
+----
+"constructos": ["./constructos", "./slideScreens.html"],
+"js": ["./js_origin", "./slideScreens.js"],
+----
+
+=== Layout Inicial
+
+[source,javascript]
+----
+    
+    W.create("slideScreen", "#app", {}, { identifier: "main" });
+
+    var mainSlider = "#slideScreen-win-main";
+
+    W.create("screen", mainSlider, {}, { identifier: "perfil" });
+    var divPerfil = "#screen-win-perfil"; //0 : screen-win-perfi
+
+    W.create("screen", mainSlider, {}, { identifier: "despesas" });
+    var divDespesas = "#screen-win-despesas"; //1 : screen-win-despesas
+
+    W.create("screen", mainSlider, {}, { identifier: "historico" });
+    var divHistorico = "#screen-win-historico"; //2 : screen-win-historico
+
+    W.create("screen", mainSlider, {}, { identifier: "entradas" });
+    var divEntradas = "#screen-win-entradas"; //3 : screen-win-entradas
+
+    W.create("screen", mainSlider, {}, { identifier: "incluirDespesaOpc" });
+    var divIncluirDespesaOpc = "#screen-win-incluirDespesaOpc"; //4
+
+    W.create("screen", mainSlider, {}, { identifier: "adicionarCategoria" });
+    var divAdicionarCategoria = "#screen-win-adicionarCategoria"; //5
+
+    /**
+        Esta função ativa o slide screen, deve ser passado o constructo principal para ela.
+     */
+    slideScreen("slideScreen-win-main");
+----
+
+Agora adicionar constructos dentro das telas ("screens"):
+[source,javascript]
+----
+    const icon_back = W.pull("useIcon", { id: "icons_back", class: "icon_back" });
+    const icon_menu = W.pull("useIcon", { id: "icons_ellipsis", class: "icon" });
+
+    W.create("card", divPerfil, {
+        titulo: `Meu Perfil`,
+    });
+
+    W.create("card", divDespesas, {
+        titulo: `Página 1`,
+        before: icon_menu,
+        before_action: `W.navigate('/perfil')`,
+    });
+    W.create("card", divHistorico, {
+        titulo: `Página 2`,
+    });
+    W.create("card", divEntradas, {
+        titulo: `Página 3`,
+    });
+----
+
+=== Trocar de telas
+
+____
+screenScroll();
+____
+
+=== actions.js
+
+Veja a página `Navigate` para mais informações, pois o slideScreen utiliza o Winnetou Navigate.
+
+[source,javascript]
+----
+const WINNETOU_ROUTES = {
+    "/": () => {
+        document.title = "Home";
+        render();
+        screenScroll("screen-win-despesas", "direct");
+    },
+    "/perfil": () => {
+        document.title = "Meu Perfil";
+        screenScroll("screen-win-perfil");
+    },
+    "/pagina1": () => {
+        document.title = "Página 1";
+        screenScroll("screen-win-despesas");
+    },
+    "/pagina2": () => {
+        document.title = "Página 2";
+        screenScroll("screen-win-historico");
+    },
+    "/pagina3": () => {
+        document.title = "Página 3";
+        screenScroll("screen-win-entradas");
+    },
+    "/404": () => {
+        document.title = "Lost in space";
+        document.write("<h1>Winnetou JS</h1><h2>Lost in the space</h2><p>404</p>");
+    },
+};
+
+----
+
+=== Como usar
+
+Nos menus de navegação basta chamar `W.navigate('/pagina2')` para fazer a tela rolar para a página 2.
+
+=== Opções do screenScroll
+
+[source,javascript]
+----
+num,
+ // => pode ser o número do slide
+ // => ou o nome da screen, sem #, exemplo: screen-win-entradas
+
+efeito = "animate"
+// determina se ira usar animação ou não
+----
