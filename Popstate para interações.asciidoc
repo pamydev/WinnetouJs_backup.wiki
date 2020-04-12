@@ -1,0 +1,46 @@
+= W.popstate()
+
+Diferente do navigate, o `popstate` não altera a URL do app, serve para se ter controle de interações dentro do app via back button. Um uso comum é ao mostrar modais e fechá-los com backpress.
+
+== Como usar
+
+Ao fazer uma ação que necessite de popstate, defina a ação a ser chamada logo após ter feito a interação:
+
+[source,javascript]
+----
+function mostrarMsg() {
+    W.select("#message-win-1").show();
+    W.popstate("hideMsg");
+}
+
+----
+
+A função `hideMsg` deve ser declarada dentro da `actions.js` como uma rota qualquer:
+
+[source,javascript]
+----
+const WINNETOU_ROUTES = {
+    "/": () => {
+        document.title = "Home";
+        render();
+    },
+    "/pagina2": () => {
+        document.title = "Página 2";
+        pagina2();
+    },
+    "/404": () => {
+        document.title = "Lost in space";
+        document.write("<h1>Winnetou JS</h1><h2>Lost in the space</h2><p>404</p>");
+    },
+    hideMsg: () => {
+        W.select("#message-win-1").hide();
+    },
+};
+
+----
+
+____
+Como boa prática, caso for fechar o modal via close button se aconselha a usar `history.go(-1)` para deixar o historico sincronizado.
+____
+
+E pronto!
