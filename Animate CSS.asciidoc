@@ -1,0 +1,36 @@
+= Animate.css
+
+Adiciona suporte a animações css fluidas através da biblioteca https://github.com/daneden/animate.css[animate.css].
+
+== Como usar
+Basta adicionar o `animate.css` e o `animate.js` no winConfig.json.
+
+[source,javascript]
+----
+"js": ["./js_origin", "./slideScreens.js", "./animate.js"],
+"css": ["./css_origin", "./animate.css"],
+
+----
+
+E usar as funções prototype do WinnetouJs
+
+[source,javascript]
+----
+function mostrarMsg() {
+    W.display("#message-win-1");
+    W.popstate("hideMsg");
+}
+----
+
+`actions.js`
+[source,javascript]
+----
+hideMsg: () => {
+        W.dismis("#message-win-1");
+    },
+
+----
+
+Pode se modificar ou acrescentar funções ao `animate.js` livremente.
+
+A lista de efeitos disponíveis está em https://github.com/daneden/animate.css.
