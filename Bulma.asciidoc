@@ -2,17 +2,55 @@ O WinnetouJs usa e recomenda https://bulma.io[Bulma] por se tratar de um framewo
 
 = Como usar
 
-== Adicionar ao winConfig.json
+Bulma é uma dependência npm do winnetou, ficando disponível na pasta `node_modules` dentro da pasta `winnetoujs` do projeto. Dessa forma para adicionar ao projeto basta usar o `@import` do sass dentro de nosso arquivo sass.
 
-[source,javascript]
+[source,css]
 ----
-"builtIns": {
-        "bulma": "latest",
-        "winnetouBulmaJs": "latest"
-    }
+:root {
+    --main-bg-color: #f00;
+    --main-fg-color: #444;
+}
+
+body {
+    background-color: var(--main-bg-color);
+    margin: 0px !important;
+    padding: 0px !important;
+    min-height: 100vh;
+    min-width: 100vw;
+    font-family: "Gotu";
+}
+#app {
+    color: var(--main-fg-color);
+    margin: 0px !important;
+    padding: 0px !important;
+    max-width: 100vw;
+    overflow-x: hidden;
+}
+
+$scheme-main: var(--main-bg-color);
+
+.icon {
+    margin-top: 0px;
+    margin-left: 0px;
+    fill: #000;
+}
+.icon_back {
+    margin-top: -0px;
+    margin-right: 15px;
+    height: 1.5rem;
+    width: 1.5rem;
+    fill: #000;
+}
+
+// Import only what you need from Bulma
+@import "../node_modules/bulma/sass/utilities/_all.sass";
+@import "../node_modules/bulma/sass/base/_all.sass";
+@import "../node_modules/bulma/sass/components/card.sass";
+@import "../node_modules/bulma/sass/components/message.sass";
+
 ----
 
-Isso irá acrecentar ao bundle CSS todo o código sass da Bulma, ficando disponível em todo o projeto. O `winnetouBulmaJs` é necessário para as interações básicas préprogramadas pelo WinnetouJs, porém talvés não seja necessário usá-lo caso o componente que você está importando já venha com sua solução javascript junto.
+Obtenha mais detalhes em https://bulma.io/documentation/customize/with-webpack/#9-add-your-own-bulma-styles
 
 == Constructos Bulma
 Os componentes Bulma podem ser convertidos em constructos facilmente:
