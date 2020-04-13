@@ -102,5 +102,30 @@ W.create('useIcon','#menu-list-compras',{id:'icons_buy', class:'icon-red'});
 
 Dessa forma o WinnetouJs irá inserir o ícone `icons_buy` dentro do componente `#menu-list-compras` com a classe previamente definida nos arquivos sass `icon-red` 
 
+= Colored Icons
+
+Os ícones comuns podem ter seu css modificado para animações com `fill`, porém ícones coloridos não suportam essa característica, então se for se usar um svg colorido, use a opção `coloredIcons`.
+
+== winConfig.json
+
+[source,javascript]
+----
+    "coloredIcons": ["./coloredIcons"]
+----
+
+== render
+
+[source,javascript]
+----
+    const icon_brazil = W.pull("useIcon", {id: "coloredIcons_brazil"});
+    const icon_eua = W.pull("useIcon", { id: "coloredIcons_eua"});
+
+    const conteudo = `
+        
+        <button onclick="W.changeLang('pt-BR')" class='button'>${icon_brazil} pt-BR</button>
+        <button onclick="W.changeLang('en-US')" class='button'>${icon_eua} en-US</button>
+    
+    `;
+----
 
 

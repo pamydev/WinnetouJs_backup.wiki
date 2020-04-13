@@ -56,7 +56,25 @@ Teoricamente qualquer componente html existente pode ser usado para instancia um
 </div>
 ----
 
+== Sass, variáveis e inlineStyles
 
+Para se usar variáveis em um projeto deve-se declarar o caminho para as variáveis
+
+`Em contructos`
+[source,css]
+----
+@use 'sass_modules/vars';
+----
+
+O css inline nos construtos serão compilados para o arquivo `inlineCss.scss` no mesmo nível do winBundleRelease.js.
+
+Já no sass_origin use o caminho relativo
+
+[source,css]
+----
+@use '../sass_modules/vars';
+
+----
 
 
 
