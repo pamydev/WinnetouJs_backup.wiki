@@ -2,6 +2,11 @@
 
 Algumas boas práticas e resoluções de problemas conhecidos podem ser um gás a mais em seu projeto. Temos uma lista de situações triviais conhecidas que podem ser contornadas com soluções simples.
 
+== Nunca adicione um constructo a `body`
+A tag `body` abriga tudo o que é necessário para um aplicativo da web WinnetouJs rodar, por isso adicionar um constructo à body pode ser desastroso, visto que o método create uso `innerHTML` para costurar os constructos.
+Então sempre defina o output do create com `#id`. 
+Pode-se usar `.class`, mas é desencorajado.
+
 == Element no src de componentes html
 Ao colocar um element no src o devTools mostra um erro de carregamento que nada impacta no projeto, mas que pode incomodar olhos mais atentos.
 O workaround é passar o element src como um prop do componente.

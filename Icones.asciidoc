@@ -62,7 +62,7 @@ Para isso adicione este bloco de código logo após o Winnetou ter sido instanci
 [source,javascript]
 ----
 const W = new Winnetou('debug');
-W.create("winIcons", "body");
+W.create("winIcons", "#app");
 ----
 Isso fará com que os ícones fiquem disponíveis para serem usados pelo app (lembre-se de apenas disponibilizar is ícones que você realmente irá utilizar pois o foco é o tamanho final da aplicação, não queremos cometer o mesmo erro do fontawesome 😉)
 
