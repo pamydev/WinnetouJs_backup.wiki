@@ -50,7 +50,7 @@ W.create(
     /**
         Esta função ativa o slide screen, deve ser passado o constructo principal para ela.
      */
-    slideScreen("slideScreen-win-main");
+    slideScreen("slideScreen-win-main","#app");
 ----
 
 Agora adicionar constructos dentro das telas ("screens"):

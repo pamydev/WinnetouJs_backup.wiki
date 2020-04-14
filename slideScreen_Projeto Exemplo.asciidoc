@@ -339,7 +339,7 @@ function render() {
 
     // inicializa o slideScreen
     // deve ser declarado após todas as telas terem sido adicionadas
-    slideScreen("slideScreen-win-main");
+    slideScreen("slideScreen-win-main","#app");
 
     // ------------------------------------------------------------------------------
     // cria o conteudo das telas ----------------------------------------------------
