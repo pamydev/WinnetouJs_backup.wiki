@@ -34,3 +34,32 @@ hideMsg: () => {
 Pode se modificar ou acrescentar funções ao `animate.js` livremente.
 
 A lista de efeitos disponíveis está em https://github.com/daneden/animate.css.
+
+== Adicionando efeitos
+
+[source,javascript]
+----
+Winnetou.prototype.active = (component, popstate) => {
+    W.select(component)
+        .addClass("is-active")
+        .addClass("animated")
+        .addClass("fast")
+        .addClass("bounceInRight");
+    W.popstate(popstate);
+};
+
+Winnetou.prototype.deactive = (component) => {
+    W.select(component).addClass("bounceOutRight");
+    setTimeout(() => {
+        W.select(component)
+            .removeClass("is-active")
+            .removeClass("animated")
+            .removeClass("fast")
+            .removeClass("bounceInRight")
+            .removeClass("bounceOutRight");
+    }, 1000);
+};
+
+----
+
+Neste exemplo usamos o `W.popstate` para já criar a função de esconder o modal com o backpress, evitando ter que chamar o popstate toda vez que usar o `active`.
