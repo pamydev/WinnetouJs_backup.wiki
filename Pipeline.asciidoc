@@ -1,0 +1,15 @@
+= W.pipeline();
+
+Para aumentar a performance do render, o WinnetouJs tem a função pipeline, que empilha constructos e os costura de uma vez só com a função final render.
+
+[source,javascript]
+----
+ W.pipeline()
+    .pipe("card-protocolos", { titulo: count++ })
+    .pipe("card-protocolos", { titulo: count++ })
+    .pipe("card-protocolos", { titulo: count++ })
+    .render("#screen-win-pagina1");
+
+----
+
+Este método é muito util para inserir uma grande quantidade de dados sem perda de performance, em cenários como listas ou tabelas, que não irão necessitar de interação posterior ou que as interações já sejam inline nos constructos, visto que não há o parâmetro `identifier` disponível na pipeline.

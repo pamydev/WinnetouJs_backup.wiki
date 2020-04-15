@@ -5,10 +5,10 @@ Algumas boas práticas e resoluções de problemas conhecidos podem ser um gás 
 == SlideScreen com outros elementos
 Caso se use um menu lateral é sempre indicado se definir um `width` fixo para o menu, visto que o carregamento do google font pode demorar um pouco e o calculo da largura do #app pode ficar errado. O carregamento `swipe` de uma fonte ou o carregamento de uma imagem podem alterar o tamanho dos componentes HTML, leve sempre isso em consideração e defina sempre que possível widths fixos.
 
-== Nunca adicione um constructo a `body`
-A tag `body` abriga tudo o que é necessário para um aplicativo da web WinnetouJs rodar, por isso adicionar um constructo à body pode ser desastroso, visto que o método create uso `innerHTML` para costurar os constructos.
-Então sempre defina o output do create com `#id`. 
-Pode-se usar `.class`, mas é desencorajado.
+== Nunca limpe a `body`
+A tag `body` abriga tudo o que é necessário para um aplicativo da web WinnetouJs rodar, por isso adicionar um constructo à body pode ser desastroso, visto que o método `clear` não está disponível.
+Então sempre defina o output do create com `#id` ou `.class`. 
+Pode-se usar `tags`, mas é desencorajado.
 
 == Element no src de componentes html
 Ao colocar um element no src o devTools mostra um erro de carregamento que nada impacta no projeto, mas que pode incomodar olhos mais atentos.
