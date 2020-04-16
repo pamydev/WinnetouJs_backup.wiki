@@ -1,6 +1,6 @@
 = W.setMutable(); W.getMutable();
 
-As `mutables` são variáveis que o WinnetouJs utiliza para atualizar constructos de forma dinâmica. Os mutables são salvos localmente na maquina do usário e são recarregadas todas vez que o mesmo acessa o app. Também se pode usar mutables para armazenar dados, mas é desencorajado, a não ser que seja para alterações de layout.
+As `mutables` são variáveis que o WinnetouJs utiliza para atualizar constructos de forma dinâmica. Os mutables são salvos localmente na maquina do usuário e são recarregadas toda vez que o mesmo acessa o app. Também se pode usar mutables para armazenar dados, mas é desencorajado, a não ser que seja para alterações de layout.
 
 == setMutable
 
@@ -71,7 +71,7 @@ A cada `setMutable`, cada constructo que estiver usando o mutable referente ser�
 if( !W.getMutable("nome") ) {
     W.setMutable("nome","Visitante")
 }
-W.create("card-protocolos", "#screen-win-pagina1", {
+W.create("saudacao", "#screen-win-pagina1", {
     titulo: {
       mutable: "nome",
     },

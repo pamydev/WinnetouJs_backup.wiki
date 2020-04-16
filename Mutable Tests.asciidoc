@@ -1,0 +1,7 @@
+= Ctrol + m
+
+Use a opção `debug` ao criar a instância WinnetouJs e para testar um `mutable` use 
+
+----
+ctrol + m
+----
