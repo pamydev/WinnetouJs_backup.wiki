@@ -1,0 +1,53 @@
+= Script dentro de um constructo
+
+A partir da versão 0.44 é possível que cada constructo tenha seu próprio script dentro do próprio arquivo do constructo html;
+
+`menu.html`
+
+[source,html]
+----
+<div class="winnetou">
+  <aside class="menu" id="[[menu]]">
+    <p class="menu-label">
+      Páginas
+    </p>
+    <ul class="menu-list">
+      <li><a class="is-active" onclick="W.navigate('/protocolos')">Protocolos</a></li>
+      <li><a onclick="W.navigate('/pagina2')">Página 2</a></li>
+      <li><a onclick="W.navigate('/pagina3')">Página 3</a></li>
+    </ul>
+    <p class="menu-label">
+      Configurações
+    </p>
+    <ul class="menu-list">
+      <li><a>Config Protocolos</a></li>
+      <li>
+        <a>Editar</a>
+        <ul>
+          <li><a>Adicionar</a></li>
+          <li><a>Procurar</a></li>
+        </ul>
+      </li>
+      <li><a>Favoritos</a></li>
+    </ul>
+    <p class="menu-label">
+      Opções
+    </p>
+    <ul class="menu-list">
+      <li><a>Sair</a></li>
+    </ul>
+  </aside>
+</div>
+
+<style>
+  .menu {
+      font-size:15px;
+  }
+</style>
+
+<script>
+  alert("ola inline js");
+</script>
+
+
+----
