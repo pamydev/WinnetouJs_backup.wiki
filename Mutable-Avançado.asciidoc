@@ -1,0 +1,118 @@
+= Ctrol + m
+
+Use a opção `debug` ao criar a instância WinnetouJs e para testar um `mutable` use 
+
+----
+ctrol + m
+----
+
+=Mutables persistentes
+É grande o poder das `mutables` e um deles é o fato de mutables serem _naturalmente_ persistentes.
+Para se obter este comportamento, ao se definir uma mutable na render da página basta checar se ela já não existe na memória do app.
+[source,javascript]
+----
+if (!W.getMutable("numero2")) W.setMutable("numero2", "1");
+----
+Dessa forma o último estado da mutable será usado, se for a primeira vez que o app roda, será carregado o estado da memória.
+
+== Exemplo: adiciona valor
+[source,javascript]
+----
+ let num = parseInt(W.getMutable("numero")) + 1;
+ W.setMutable("numero", num);
+----
+
+= Mutables e Named Constructos
+Sabemos que `Named Constructos` armazenam os ids internos dos constructos para fácil referência (veja o artigo https://github.com/kauesedrez/WinnetouJs/wiki/Named-Constructos[Named Constructos] para mais informações), porém para usá-los junto com mutables é necessário definir um `identifier` para que a referência não mude ao atualizar o constructo.
+
+[source,javascript]
+----
+ W.create("button3", "#app3");
+
+  W.setMutable("conteudo", "sou o conteudo inicial");
+
+  box = W.create(
+    "box",
+    "#app3",
+    {
+      conteudo: {
+        mutable: "conteudo",
+      },
+    },
+    { identifier: "1" }
+  );
+
+  W.create("option", box.select, {
+    texto: "opc 1",
+  });
+
+  W.create("option", box.select, {
+    texto: "opc 2",
+  });
+}
+
+  function atualizaBox() {
+    W.setMutable("conteudo", "sou o conteudo alterado");
+
+    W.create("option", box.select, {
+      texto: "opc 1 alterado",
+    });
+
+    W.create("option", box.select, {
+      texto: "opc 2 alterado",
+    });
+  }
+
+----
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
