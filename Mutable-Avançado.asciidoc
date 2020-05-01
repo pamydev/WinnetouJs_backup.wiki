@@ -6,7 +6,7 @@ Use a opção `debug` ao criar a instância WinnetouJs e para testar um `mutable
 ctrol + m
 ----
 
-=Mutables persistentes
+= Mutables persistentes
 É grande o poder das `mutables` e um deles é o fato de mutables serem _naturalmente_ persistentes.
 Para se obter este comportamento, ao se definir uma mutable na render da página basta checar se ela já não existe na memória do app.
 [source,javascript]
