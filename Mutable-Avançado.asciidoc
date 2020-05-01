@@ -1,6 +1,6 @@
 = Ctrol + m
 
-Use a opção `debug` ao criar a instância WinnetouJs e para testar um `mutable` use 
+Use o parâmetro `dev` no env do winConfig.json e terá o comando abaixo para testar mutables.
 
 ----
 ctrol + m
