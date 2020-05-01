@@ -97,7 +97,7 @@ ____
 Salve os arquivos de tradução dentro da pasta `translations` para que fiquem disponíveis para uso.
 
 == Como usar
-Ao definir o `defaultLang` no winConfig, você pode chamar as string usando o recurso `string` do WinnetouJs
+Ao definir o `defaultLang` no winConfig, você pode chamar as string usando o recurso `strings` do WinnetouJs
 [source,javascript]
 ----
 W.create(
@@ -105,8 +105,8 @@ W.create(
     "#app",
     {
         source: `src="https://logodownload.org/wp-content/uploads/2014/04/amazon-logo.png"`,
-        Title: W.string.heroTitle,
-        Subtitle: W.string.heroSubtitle,
+        Title: W.strings.heroTitle,
+        Subtitle: W.strings.heroSubtitle,
     },
     {
         identifier: "main",

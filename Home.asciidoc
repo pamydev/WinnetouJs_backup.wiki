@@ -81,7 +81,7 @@ As configurações válidas para winnetou são:
 [source,javascript]
 ----
 {
-
+    "env": "dev",
     "constructos": "./constructos",
 
       "constructosUrl": [
@@ -127,8 +127,7 @@ As configurações válidas para winnetou são:
         "jquery": "none",
         "bootstrapJs": "none",
         "bootstrapCss": "none",
-        "bulma":"latest",
-        "winnetouBulmaJs": "latest"
+        "bulma":"latest"
     },
     "extras":
     {
@@ -149,6 +148,9 @@ As configurações válidas para winnetou são:
 
 [source,javascript]
 ----
+
+"env":"dev"|"prod",
+
 // true faz rebuild em tudo a cada save
 // O livereload cria um servidor node com watch true para todos os orings definidos no winConfig.json
 
@@ -161,8 +163,6 @@ As configurações válidas para winnetou são:
         "bootstrapJs": "none|latest",
         "bootstrapCss": "none|latest",
         "bulma":"none|latest",
-        "winnetouBulmaJs": "none|latest"
-
     },
 ----
 

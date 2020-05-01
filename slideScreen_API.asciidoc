@@ -17,7 +17,7 @@ W.create(
 [source,javascript]
 ----
 "constructos": ["./constructos", "./slideScreens.html"],
-"js": ["./js_origin", "./slideScreens.js"],
+"js": ["./js_origin"],
 ----
 
 === Layout Inicial

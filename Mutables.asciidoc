@@ -8,6 +8,11 @@ O método `setMutable` cria ou atualiza uma `mutable`, ele sempre espera duas st
 
 [source,javascript]
 ----
+  // API
+
+  W.setMutable(nome_da_mutable: String, valor_da_mutable: String, salvar_no_cliente: Boolean);
+
+  // -------------------
 
   W.setMutable("showMenu", "true");
 
@@ -89,4 +94,20 @@ if( W.getMutable("nome") === "Visitante") {
 ----
 
 Da próxima vez que for carregado já ira carregar com o mutable atualizado.
+
+= Mutables não persistentes
+
+Alguns behaviours necessitam que a mutable seja esquecida no reload do app, para isso basta setar a última propriedade do método como `false`.
+
+[source,javascript]
+----
+W.setMutable("categoria","carros",false);
+
+----
+
+O padrão é `true`.
+
+
+
+
 
