@@ -1,0 +1,62 @@
+= Ids passados por referência
+
+Quando se trabalha com constructos logo podemos perder a mão ao precisar referenciar algum elemento dentro do componente html, visto que um constructo pode ser enorme e ter vários ids internos. Para isso entra em cena o `Named Constructos`, que passa para uma variável todos os ids internos em formado de objeto.
+
+Digamos que temos o constructo
+
+----
+div id="minhaDiv"
+   p id="meuP"
+       span id="meuSpan"
+----
+
+Caso se queira colocar um html dentro desse span via html(), podemos passar o retorno do create para isso.
+
+----
+var div = W.create ...
+----
+
+E referenciar cada elemento interno pelo seu id original:
+
+----
+div.minhaDiv, div.meuP, div.meuSpan
+----
+
+Dessa forma não precisamos definir um `identifier` para referenciar do outro modo `#meuSpan-win-identifier`.
+
+____
+Boa prática: Crie um arquivo js único para armazenar todas as variáveis de Named Constructos, dessa forma mantém o código limpo e organizado, e seus constructos ficam acessíveis por todas as funções do aplicativo.
+____
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
