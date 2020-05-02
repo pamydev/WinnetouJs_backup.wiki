@@ -19,7 +19,7 @@ A função `hideMsg` deve ser declarada dentro da `actions.js` como uma rota qua
 
 [source,javascript]
 ----
-const WINNETOU_ROUTES = {
+W.routes = {
     "/": () => {
         document.title = "Home";
         render();
