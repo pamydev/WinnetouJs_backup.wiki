@@ -16,7 +16,7 @@ A primeira coisa a ser feita é criar a const `WINNETOU_ROUTES` e passar a prime
 
 [source,javascript]
 ----
-const WINNETOU_ROUTES = {
+W.routes = {
     "/": () => {
         document.title = "Página Inicial";
         render();
@@ -79,7 +79,7 @@ Cada ação que necessita que se volte clicando em voltar no navegador ou smartp
 
 [source,javascript]
 ----
-const WINNETOU_ROUTES = {
+W.routes = {
     "/profiles/contacts": () => {
         document.title = "Meus Contatos";
         W.create(
