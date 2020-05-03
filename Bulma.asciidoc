@@ -1,5 +1,9 @@
 O WinnetouJs usa e recomenda https://bulma.io[Bulma] por se tratar de um framework css puro, sem nenhuma dependência de javascript, deixando a interação por conta do usuário, dessa forma podemos desenvolver nossas próprias soluções para cada constructo importado no projeto.
 
+____
+Baixe temas completos da bulma em: https://jenil.github.io/bulmaswatch/
+____
+
 = Como usar
 
 Bulma é uma dependência npm do winnetou, ficando disponível na pasta `node_modules` dentro da pasta `winnetoujs` do projeto. Dessa forma para adicionar ao projeto basta usar o `@import` do sass dentro de nosso arquivo sass.
