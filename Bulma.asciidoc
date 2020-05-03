@@ -1,7 +1,7 @@
 O WinnetouJs usa e recomenda https://bulma.io[Bulma] por se tratar de um framework css puro, sem nenhuma dependência de javascript, deixando a interação por conta do usuário, dessa forma podemos desenvolver nossas próprias soluções para cada constructo importado no projeto.
 
 ____
-Baixe temas completos da bulma em: https://jenil.github.io/bulmaswatch/
+Use temas prontos da bulmaswatch:  
 https://github.com/kauesedrez/WinnetouJs/wiki/Bulma#bulmas-watch[Ver wiki]
 ____
 
@@ -121,6 +121,8 @@ Os componentes Bulma podem ser convertidos em constructos facilmente:
 = Bulma's Watch
 
 Para usar adicione os imports do tema de sua preferencia.
+
+Mais detalhes em https://jenil.github.io/bulmaswatch/
 
 [source,css]
 ----
