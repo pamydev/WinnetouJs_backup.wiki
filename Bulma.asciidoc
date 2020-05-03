@@ -122,6 +122,10 @@ Os componentes Bulma podem ser convertidos em constructos facilmente:
 
 Para usar adicione os imports do tema de sua preferencia.
 
+____
+Atenção à ordem: variables.scss, bulma imports, overrides.scss
+____
+
 Mais detalhes em https://jenil.github.io/bulmaswatch/
 
 [source,css]
