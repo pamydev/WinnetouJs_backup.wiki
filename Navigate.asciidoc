@@ -203,8 +203,14 @@ Neste servidor de exemplo apenas pegamos os parâmetros da url e passamos por pa
         <script src="/js/bundleWinnetou.min.js"></script>
 
         <script>
-           W.navigate("<%-action%>");    
-           // nunca chame a const WINNETOU_ROUTES diretamente, 
+             W.navigate('/');
+
+             <%if(action!="/"){
+
+                __append("W.navigate('"+action+"');")
+
+            }%>   
+           // nunca chame a const W.routes diretamente, 
            // use sempre o navigate, pois tem validação e suporte a erros 404.       
         </script>
     </body>
