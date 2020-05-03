@@ -187,7 +187,7 @@ Neste servidor de exemplo apenas pegamos os parâmetros da url e passamos por pa
             rel="stylesheet"
             href="/css/bundleWinnetouStyles.min.css"
         />
-        <title>Protocolos</title>
+        <title>WinnetouJs Navigate</title>
     </head>
 
     <body>
