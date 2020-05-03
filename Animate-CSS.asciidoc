@@ -2,6 +2,10 @@
 
 Adiciona suporte a animações css fluidas através da biblioteca https://github.com/daneden/animate.css[animate.css].
 
+____
+Para evitar que as scrolls apareçam, use o meta tag: <meta name="viewport" content="width=device-width,height=device-height, initial-scale=1, user-scalable=no">
+____
+
 == Como usar
 Basta adicionar o `animate.css` e o `animate.js` no winConfig.json.
 
