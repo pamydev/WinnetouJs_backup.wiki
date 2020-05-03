@@ -2,6 +2,7 @@ O WinnetouJs usa e recomenda https://bulma.io[Bulma] por se tratar de um framewo
 
 ____
 Baixe temas completos da bulma em: https://jenil.github.io/bulmaswatch/
+https://github.com/kauesedrez/WinnetouJs/wiki/Bulma#bulmas-watch[Ver wiki]
 ____
 
 = Como usar
@@ -118,3 +119,41 @@ Os componentes Bulma podem ser convertidos em constructos facilmente:
 ---- 
 
 = Bulma's Watch
+
+Para usar adicione os imports do tema de sua preferencia.
+
+[source,css]
+----
+$globalPadding: 10px;
+
+@import "../node_modules/bulmaswatch/materia/variables.scss";
+@import "../node_modules/bulma/sass/utilities/_all.sass";
+@import "../node_modules/bulma/sass/base/_all.sass";
+@import "../node_modules/bulma/sass/components/navbar.sass";
+@import "../node_modules/bulma/sass/elements/button.sass";
+@import "../node_modules/bulma/sass/elements/container.sass";
+@import "../node_modules/bulma/sass/components/menu.sass";
+@import "../node_modules/bulma/sass/form/_all.sass";
+@import "../node_modules/bulmaswatch/materia/overrides.scss";
+
+#navMenu {
+  @media screen and (max-width: $desktop) {
+    position: absolute !important;
+    top: 50px !important;
+    right: 5px !important;
+    min-width: 200px !important;
+    max-width: 300px !important;
+
+    z-index: 40;
+    display: none;
+  }
+}
+#app {
+  padding: $globalPadding;
+}
+h1 {
+  font-weight: bold;
+  font-size: 40px;
+  color: $white-ter;
+}
+----
