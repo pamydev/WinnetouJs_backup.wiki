@@ -3,7 +3,7 @@
 == Criando navegação entre as screens e interações de um projeto WinnetouJs
 
 ____
-Ir para Navigate com parâmetros
+Ir para https://github.com/kauesedrez/WinnetouJs/wiki/Navigate#navigate-com-par%C3%A2metros-de-url[Navigate com parâmetros]
 ____
 
 WinnetouJs surgiu com a ideia de ser rápido e fácil de usar. Para isso, já trás consigo a função nativa de navegação do app.
@@ -277,6 +277,10 @@ W.createRoutes({
   menu,
   subMenu,
 });
+
+function botGenerico(nome) {
+  W.create("button", "#app", { nome: nome });
+}
 ----
 
 === Chamando a rota
