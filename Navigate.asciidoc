@@ -2,6 +2,10 @@
 
 == Criando navegação entre as screens e interações de um projeto WinnetouJs
 
+____
+Ir para Navigate com parâmetros
+____
+
 WinnetouJs surgiu com a ideia de ser rápido e fácil de usar. Para isso, já trás consigo a função nativa de navegação do app.
 
 Usando a API History dos navegadores, o WinnetouJs é capaz de criar telas dinâmicas mudando a URL sem recarregar todo o projeto, apenas manipulando o DOM. 
@@ -239,6 +243,49 @@ O que este pequeno server faz é apenas transformar os params da rota em variáv
 }
 
 ----
+
+= Navigate com parâmetros de URL
+
+O WinnetouJs têm suporte nativo para url com parâmetros. A syntax é a seguinte:
+----
+"/rota/:parametro"
+----
+
+== Como usar
+
+=== Create Routes
+
+[source,javascript]
+----
+W.createRoutes({
+  "/": () => {
+    console.log("chamou a rota /");
+    render();
+  },
+  "/bot2": () => {
+    criarBotao2();
+  },
+  "/bot3": () => {
+    criarBotao3();
+  },
+  "/bot/:nome": (nome) => {
+    botGenerico(nome);
+  },
+  "/404": () => {
+    alert("Esta pagina nao existe");
+  },
+  menu,
+  subMenu,
+});
+----
+
+=== Chamando a rota
+
+[source,javascript]
+----
+W.navigate('/bot/winnetoujs')
+----
+
 
 
 
