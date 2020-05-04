@@ -1,3 +1,5 @@
+= W.select().action();
+
 O WinnetouJs não utiliza jquery em sua base de código, mas trás com sigo uma série de facilitadores dentro do método `select` que tentam deixar as rotinas mais utilizadas sobre manipulação de DOM acessíveis e leves. 
 
 Assim como era na jquery, no winnetoujs pode-se usar um `#id`, uma `.classe` inteira ou uma `tag` html.
@@ -17,6 +19,8 @@ Assim como era na jquery, no winnetoujs pode-se usar um `#id`, uma `.classe` int
 * .togleClass
 * .fadeOut
 * .fadeIn
+* .setAttr
+* .getAttr
 
 
 
