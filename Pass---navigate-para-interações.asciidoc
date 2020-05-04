@@ -7,7 +7,7 @@ As rotas podem ser configuradas da mesma forma que o navigate, porém é aconsel
 
 [source,javascript]
 ----
-W.routes = {
+W.createRoutes({
   "/": () => {
     console.log("chamou a rota /");
     render();
@@ -23,7 +23,7 @@ W.routes = {
   },
   menu,
   subMenu,
-};
+})
 
 function menu() {
   // se existe algum submenu aberto, fecha.
