@@ -1,0 +1,60 @@
+= W.pass();
+
+O `navigate` serve para navegar pelas sessões do app através da mudança da URL, porém as vezes precisamos que um menu que foi aberto possa ser dispensado via backbutton sem haver a mudança da url. Para este cenário temos o `W.pass` que cria um evento retornável sem alterar o location da página.
+
+== Routes
+As rotas podem ser configuradas da mesma forma que o navigate, porém é aconselhado que as rotas do navigate tenham "/" e as do pass não. 
+
+[source,javascript]
+----
+W.routes = {
+  "/": () => {
+    console.log("chamou a rota /");
+    render();
+  },
+  "/bot2": () => {
+    criarBotao2();
+  },
+  "/bot3": () => {
+    criarBotao3();
+  },
+  "/404": () => {
+    alert("Esta pagina nao existe");
+  },
+  menu,
+  subMenu,
+};
+
+function menu() {
+  // se existe algum submenu aberto, fecha.
+  W.destroy("#button-win-submenu");
+
+  // se o menu já estiver aberto, fecha antes de reabrir
+  W.destroy("#button-win-menu");
+
+  W.create(
+    "button",
+    "#app",
+    { nome: "Menu1", action: "W.pass('subMenu')" },
+    { identifier: "menu" }
+  );
+}
+
+function subMenu() {
+  W.create(
+    "button",
+    "#app",
+    { nome: "Submenu1" },
+    { identifier: "submenu" }
+  );
+}
+----
+
+== Como usar
+
+Para usar basta chamar o método pass:
+
+[source,javascript]
+----
+W.pass("menu");
+----
