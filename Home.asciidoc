@@ -48,6 +48,9 @@ O carregamento também será muito mais rápido, pois será apenas 1 arquivo ao 
 
 = Instalação
 
+== NODE.JS
+É necessário ter a versão 12+ instalada. 
+
 == Clone ou download o repositório git e use a pasta winnetoujs para iniciar um novo projeto.
 
 ____
